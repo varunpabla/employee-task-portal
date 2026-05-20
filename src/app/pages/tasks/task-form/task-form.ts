@@ -63,7 +63,8 @@ export class TaskFormComponent {
       description: ['', Validators.required],
       priority: [null, Validators.required],
       dueDate: [null, Validators.required],
-      status: ['Pending', Validators.required]
+      status: ['Pending', Validators.required],
+      
     });
   }
 
