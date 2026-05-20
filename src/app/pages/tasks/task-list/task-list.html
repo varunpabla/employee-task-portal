@@ -1,0 +1,108 @@
+<app-navbar />
+
+<p-toast></p-toast>
+
+<div class="p-6 dark:bg-black min-h-screen">
+
+  <div class="flex justify-between mb-5">
+
+    <h1 class="text-3xl font-bold dark:text-white">
+      Task Management
+    </h1>
+
+    <button
+      pButton
+      label="Add Task"
+      icon="pi pi-plus"
+      (click)="openDialog()">
+    </button>
+
+  </div>
+
+  <div class="flex gap-4 mb-5">
+
+    <input
+        pInputText
+        placeholder="Search Task"
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)" />
+
+
+            <!-- [options]="statuses" -->
+
+    <p-select
+        [options]="statuses"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="filterStatus()"
+        (ngModelChange)="filterStatus.set($event)"
+        placeholder="Filter Status">
+    </p-select>
+
+  </div>
+
+  @if(taskService.loading()) {
+
+    <app-loader />
+
+  } @else {
+
+    <p-table
+      [value]="filteredTasks()"
+      [paginator]="true"
+      [rows]="5"
+      responsiveLayout="scroll">
+
+      <ng-template pTemplate="header">
+
+        <tr>
+          <th>Task</th>
+          <th>Description</th>
+          <th>Priority</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+
+      </ng-template>
+
+      <ng-template pTemplate="body" let-task>
+
+        <tr>
+
+          <td>{{ task.taskName }}</td>
+
+          <td>{{ task.description }}</td>
+
+          <td>{{ task.priority }}</td>
+
+          <td>{{ task.dueDate | date }}</td>
+
+          <td>{{ task.status | statusPipe }}</td>
+
+          <td>
+
+            <button
+              pButton
+              icon="pi pi-trash"
+              severity="danger"
+              (click)="deleteTask(task.id)">
+            </button>
+
+          </td>
+
+        </tr>
+
+      </ng-template>
+
+    </p-table>
+
+  }
+
+</div>
+
+<app-task-form
+  [visible]="visible"
+  (close)="visible = false"
+  (save)="saveTask($event)">
+</app-task-form>

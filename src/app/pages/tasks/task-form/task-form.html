@@ -1,0 +1,58 @@
+<p-dialog
+  header="Task Form"
+  [(visible)]="visible"
+  [modal]="true"
+  [style]="{ width: '500px' }"
+  (onHide)="close.emit()">
+
+  <form
+    [formGroup]="taskForm"
+    (ngSubmit)="submit()"
+    class="flex flex-col gap-4">
+
+    <input
+      pInputText
+      type="text"
+      placeholder="Task Name"
+      formControlName="taskName" />
+
+    <textarea
+      rows="4"
+      class="border rounded p-3 bg-transparent"
+      placeholder="Description"
+      formControlName="description">
+    </textarea>
+
+    <p-select
+      [options]="priorities"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Select Priority"
+      formControlName="priority">
+    </p-select>
+
+    <p-datepicker
+      formControlName="dueDate"
+      placeholder="Choose due date"
+
+
+      dateFormat="yy-mm-dd">
+    </p-datepicker>
+
+    <p-select
+      [options]="statuses"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Select Status"
+      formControlName="status">
+    </p-select>
+
+    <button
+      pButton
+      type="submit"
+      label="Save Task">
+    </button>
+
+  </form>
+
+</p-dialog>

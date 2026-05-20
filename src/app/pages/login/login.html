@@ -1,0 +1,50 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+
+  <p-card header="Employee Portal Login" class="w-[400px]">
+
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()"
+      class="flex flex-col gap-4">
+
+      <div>
+        <input
+          type="email"
+          pInputText
+          placeholder="Enter Email"
+          formControlName="email"
+          class="w-full" />
+
+        @if(loginForm.controls.email.invalid &&
+            loginForm.controls.email.touched){
+
+          <small class="text-red-500">
+            Valid email required
+          </small>
+        }
+      </div>
+
+      <div>
+        <input
+          type="password"
+          pInputText
+          placeholder="Enter Password"
+          formControlName="password"
+          class="w-full" />
+
+        @if(loginForm.controls.password.invalid &&
+            loginForm.controls.password.touched){
+
+          <small class="text-red-500">
+            Minimum 6 characters
+          </small>
+        }
+      </div>
+
+      <button pButton type="submit" label="Login"></button>
+
+    </form>
+
+  </p-card>
+
+</div>

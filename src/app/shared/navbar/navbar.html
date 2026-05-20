@@ -1,0 +1,29 @@
+<div class="bg-black text-white p-4 flex justify-between items-center">
+
+  <div class="flex gap-5">
+
+    <a routerLink="/dashboard">Dashboard</a>
+
+    <a routerLink="/tasks">Tasks</a>
+
+  </div>
+
+  <div class="flex gap-3">
+
+    <button
+      pButton
+      label="Dark"
+      severity="secondary"
+      (click)="toggleDarkMode()">
+    </button>
+
+    <button
+      pButton
+      label="Logout"
+      severity="danger"
+      (click)="logout()">
+    </button>
+
+  </div>
+
+</div>

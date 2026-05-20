@@ -1,0 +1,61 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "taskName": "Complete Angular Assignment",
+      "description": "Finish Employee Portal",
+      "priority": "High",
+      "dueDate": "2026-05-25",
+      "status": "Pending"
+    },
+    {
+      "taskName": "GED",
+      "description": "RE",
+      "priority": "Medium",
+      "dueDate": "2026-05-23T18:30:00.000Z",
+      "status": "Pending",
+      "id": "EBIj6lXWMZQ"
+    },
+    {
+      "taskName": "KJJJ",
+      "description": "VKLFE;M",
+      "priority": "Low",
+      "dueDate": "2026-05-15T18:30:00.000Z",
+      "status": "Completed",
+      "id": "ItafonTdocs"
+    },
+    {
+      "taskName": "GG",
+      "description": "CEW",
+      "priority": "Medium",
+      "dueDate": "2026-05-25T18:30:00.000Z",
+      "status": "Completed",
+      "id": "9zX9b5r4AuY"
+    },
+    {
+      "taskName": " CLSD VL",
+      "description": " CLM Wlv",
+      "priority": "Medium",
+      "dueDate": "2026-05-17T18:30:00.000Z",
+      "status": "Pending",
+      "id": "VhoVRcVQHhU"
+    },
+    {
+      "taskName": "nmbkb",
+      "description": "khvkv",
+      "priority": "Low",
+      "dueDate": "2026-05-30T18:30:00.000Z",
+      "status": "Completed",
+      "id": "8X3daXEEaQQ"
+    },
+    {
+      "taskName": "VARUN 2",
+      "description": "NEW TASK ADDED",
+      "priority": "Medium",
+      "dueDate": "2026-05-20T18:30:00.000Z",
+      "status": "Pending",
+      "id": "_5N9BvWmtJw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
